@@ -7,20 +7,63 @@
 仮想マシン上でアプリケーションを実行する場合と比較すると、コンテナにはOSが含まれないため、いくつかの利点がある<BR>
 (リソース使用量が少ない/読み込む要素が少ないため軽量で起動が高速/容量が小さいのでディスク使用容量が小さい)<BR>
 
-なお、コンテナを使用するアプリケーション環境では、大量のコンテナを実行するため、コンテナ環境＝仮想マシン環境よりも常に軽量であるとは言えないので注意が必要。<BR>
+なお、コンテナを使用するアプリケーション環境では、大量のコンテナを実行することがほとんどである<BR>
+単体のコンテナは仮想マシンと比較した場合はリソース使用面での優位性は高く見えるが、インフラ全体で見た場合にはコンテナ環境も相応のリソースが必要となる<BR>
 
 ## Kubernetes
 コンテナをオーケストレーションするためのソリューション<BR>
 コンテナそのものはあくまでもアプリケーションの実行環境であり、コンテナに対して負荷分散や障害復旧などに関する機能を提供する<BR>
 
-Googleが開発したソフトウェアとして知られており、またオープンソースソフトウェアであることからKubernetesに対して付加価値をつけて提供するベンダーや提供元が登場している。<BR>
+Googleが開発したソフトウェアとして知られており、またオープンソースソフトウェアであることからKubernetesに対して付加価値をつけて提供するベンダーや提供元が登場している<BR>
 
 ### Red Hat OpenShift
 Red Hat OpenShiftは、純正のKubernetesに対して、Red Hatが提供するサービスおよびエンタープライズ環境において必要とされる様々なソフトウェアがセットになっているKubernetesディストリビューション
 
 ## マニフェスト
+日本語では、**宣言型**と言われる。ITインフラにおける宣言型アーキテクチャでは、理想的な状態を示すファイル(マニフェストファイル)を用いて環境に対してそれを適用する。<BR>
+Kubernetesを使用する環境では、コンテナを管理する際にマニフェストファイルを作成し、その内容に基づいてコンテナを実行する<BR>
+
+マニフェストの例として、
+* NGINXという名前のコンテナイメージを使用すること
+* コンテナにはコンテナ名に⚪︎⚪︎という名前にすること
+* メモリ利用可能上限を⚪︎⚪︎MiBとすること
+* 上記の条件のコンテナのレプリカを3つ展開すること
+
+```yamlapiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 3 # レプリカ
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: ◯◯ # コンテナ名
+        image: nginx:latest
+        resources:
+          limits:
+            memory: "◯◯Mi" # メモリ上限
+```
+
+## YAML
+読み方はヤムル<BR>
+データを取り扱うためのファイルフォーマットおよびファイルの拡張子である(.yaml または .yml)<BR>
+[YAMLとは - Red Hat](https://www.redhat.com/ja/topics/automation/what-is-yaml)
+
+データ管理のためのフォーマットとしてJSONやXMLなども存在するが、YAMLの特徴は可読性の高さ(人間にとって読みやすい)である<BR>
+Red Hatの製品では、AnsibleにおけるPlaybook(IaC構成管理のためのファイル)やOpenShiftにおけるマニフェストファイル(リソースの展開のための定義)に使用されている
 
 ## Operator
+Kubernetesに対してカスタムリソースを使用できるようにしてくれる仕組み
+[Kubernetes Operator とは- Red Hat](https://www.redhat.com/ja/topics/containers/what-is-a-kubernetes-operator)
+
+ユーザーは、任意のOperatorを追加することでKubernetes環境で使用可能な機能を増やすことができる
 
 ## RHEL Core OS
 
