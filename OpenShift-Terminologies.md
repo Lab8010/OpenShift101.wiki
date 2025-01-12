@@ -12,9 +12,9 @@
 
 ## RHEL Core OS
 
-### OpenShift Virtualization
-#### KubeVirt
+## OpenShift Virtualization
+### KubeVirt
 
-#### KVM
+### KVM
 
-#### QEMU
+### QEMU
