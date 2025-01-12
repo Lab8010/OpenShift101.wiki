@@ -60,12 +60,19 @@ spec:
 Red Hatの製品では、AnsibleにおけるPlaybook(IaC構成管理のためのファイル)やOpenShiftにおけるマニフェストファイル(リソースの展開のための定義)に使用されている
 
 ## Operator
-Kubernetesに対してカスタムリソースを使用できるようにしてくれる仕組み
+Kubernetesに対してカスタムリソースを使用できるようにしてくれる仕組み<BR>
 [Kubernetes Operator とは- Red Hat](https://www.redhat.com/ja/topics/containers/what-is-a-kubernetes-operator)
 
-ユーザーは、任意のOperatorを追加することでKubernetes環境で使用可能な機能を増やすことができる
+ユーザーは、任意のOperatorを追加することでKubernetes環境で使用可能な機能を増やすことができる<BR>
+純正のKubernetesに対してRed Hatが選定した複数のOperatorを実装して提供しているものが、Red Hat OpenShiftである
 
 ## RHEL Core OS
+略称はRHCOS
+Red Hat OpenShift環境で使用されているOSであり、コンテナ実行のために最適化および改良されたRHELがベースとなっているOS<BR>
+本製品の前身や背景には、Core OSやCoreOS Container Linux、Red Hat Atomic Hostなどがあるが、詳細は以下のリンクを参照ください<BR>
+[CoreOS および CoreOS Container Linux とは何だったのか - Red Hat](https://www.redhat.com/ja/technologies/cloud-computing/openshift/what-was-coreos)<BR>
+[Red Hat Unveils Roadmap for CoreOS Integration with Red Hat OpenShift - Red Hat](https://www.redhat.com/en/about/press-releases/red-hat-unveils-roadmap-coreos-integration-red-hat-openshift)
+
 
 ## OpenShift Virtualization
 ### KubeVirt
