@@ -2,9 +2,8 @@
 このページでは、Red Hat OpenShiftに関する専門用語を列挙します。<BR>
 本ページの内容を把握することで、Red Hat OpenShiftブランドの製品への理解をより一層深めることを目的としています。<BR>
 
-
 # 免責事項
-本ページでの解説内容は必要に応じてアップデート、改良を加えていきます<BR>
+本ページでの解説内容は必要に応じてアップデート、改良を加えていく予定です<BR>
 
 ## コンテナ
 アプリケーションを実行するために考えられたワークロードの形式<BR>
@@ -98,6 +97,10 @@ Red Hat OpenShift環境で使用されているOSであり、コンテナ実行�
 
 ## OpenShift Virtualization
 ### KubeVirt
+![KubeVirt](https://kubevirt.io/assets/images/KubeVirt_logo_color.svg)<BR>
+Kubernetes環境上に仮想マシン環境を再現するためのプロジェクトおよびソフトウェア<BR>
+Red Hat OpenShift Virtualizationは、KubeVirtのダウンストリームに位置する<BR>
+[KubeVirt](https://kubevirt.io/)
 
 ### KVM
 
